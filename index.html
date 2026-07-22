@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan | Frontend Developer Portfolio</title>
+    <meta name="description" content="Alex Morgan - Frontend Developer specializing in React, JavaScript, and modern web technologies. Creating beautiful, responsive, and user-friendly web experiences.">
+    <meta name="keywords" content="frontend developer, web developer, React, JavaScript, portfolio, responsive design">
+    <meta name="author" content="Alex Morgan">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Alex Morgan | Frontend Developer Portfolio">
+    <meta property="og:description" content="Frontend Developer specializing in React, JavaScript, and modern web technologies.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alexmorgan.dev">
+    <meta property="og:image" content="https://alexmorgan.dev/og-image.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alex Morgan | Frontend Developer Portfolio">
+    <meta name="twitter:description" content="Frontend Developer specializing in React, JavaScript, and modern web technologies.">
+    <meta name="twitter:image" content="https://alexmorgan.dev/twitter-image.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader" role="status" aria-label="Loading">
+        <div class="loader__inner">
+            <div class="loader__logo">AM</div>
+            <div class="loader__bar">
+                <div class="loader__progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+        <div class="scroll-progress__bar"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="header" id="header" role="banner">
+        <nav class="nav" aria-label="Main navigation">
+            <a href="#home" class="nav__logo" aria-label="Alex Morgan - Home">AM</a>
+
+            <ul class="nav__links" id="navLinks" role="menubar">
+                <li role="none"><a href="#home" class="nav__link active" role="menuitem">Home</a></li>
+                <li role="none"><a href="#about" class="nav__link" role="menuitem">About</a></li>
+                <li role="none"><a href="#skills" class="nav__link" role="menuitem">Skills</a></li>
+                <li role="none"><a href="#services" class="nav__link" role="menuitem">Services</a></li>
+                <li role="none"><a href="#projects" class="nav__link" role="menuitem">Projects</a></li>
+                <li role="none"><a href="#resume" class="nav__link" role="menuitem">Resume</a></li>
+                <li role="none"><a href="#testimonials" class="nav__link" role="menuitem">Testimonials</a></li>
+                <li role="none"><a href="#contact" class="nav__link" role="menuitem">Contact</a></li>
+            </ul>
+
+            <div class="nav__actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+                    <svg class="theme-toggle__icon theme-toggle__icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="theme-toggle__icon theme-toggle__icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button class="nav__menu-btn" id="menuBtn" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="navLinks">
+                    <span class="nav__menu-btn-line"></span>
+                    <span class="nav__menu-btn-line"></span>
+                    <span class="nav__menu-btn-line"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home" aria-label="Introduction">
+            <div class="hero__container container">
+                <div class="hero__content">
+                    <span class="hero__badge">
+                        <span class="hero__badge-dot"></span>
+                        Available for hire
+                    </span>
+
+                    <h1 class="hero__title">
+                        Hi, I'm <span class="gradient-text">Alex Morgan</span>
+                    </h1>
+
+                    <p class="hero__typing">
+                        <span id="typingText"></span><span class="typing-cursor">|</span>
+                    </p>
+
+                    <p class="hero__description">
+                        I craft beautiful, responsive, and user-friendly web experiences using modern technologies. Passionate about clean code and intuitive design.
+                    </p>
+
+                    <div class="hero__cta">
+                        <a href="#contact" class="btn btn--primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            Contact Me
+                        </a>
+                        <a href="#projects" class="btn btn--outline">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            View Projects
+                        </a>
+                        <a href="#" class="btn btn--ghost" id="downloadResume">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download Resume
+                        </a>
+                    </div>
+
+                    <div class="hero__social">
+                        <a href="https://github.com/" class="hero__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="https://linkedin.com/" class="hero__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/" class="hero__social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter Profile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="mailto:alex@example.com" class="hero__social-link" aria-label="Email">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero__visual">
+                    <div class="hero__image-wrapper">
+                        <div class="hero__image">
+                            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" class="hero__illustration">
+                                <defs>
+                                    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6366F1;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="heroGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#6366F1;stop-opacity:0.2" />
+                                        <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:0.2" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Background circle -->
+                                <circle cx="200" cy="200" r="180" fill="url(#heroGrad2)" />
+                                <!-- Laptop -->
+                                <rect x="100" y="120" width="200" height="130" rx="8" fill="#1E1E2E" stroke="url(#heroGrad)" stroke-width="2"/>
+                                <rect x="110" y="130" width="180" height="100" rx="4" fill="#2D2D3F"/>
+                                <!-- Code lines -->
+                                <rect x="125" y="145" width="80" height="6" rx="3" fill="#6366F1" opacity="0.8"/>
+                                <rect x="125" y="160" width="120" height="6" rx="3" fill="#22C55E" opacity="0.6"/>
+                                <rect x="125" y="175" width="60" height="6" rx="3" fill="#8B5CF6" opacity="0.7"/>
+                                <rect x="125" y="190" width="100" height="6" rx="3" fill="#F59E0B" opacity="0.6"/>
+                                <rect x="125" y="205" width="70" height="6" rx="3" fill="#6366F1" opacity="0.5"/>
+                                <rect x="125" y="220" width="90" height="6" rx="3" fill="#22C55E" opacity="0.7"/>
+                                <!-- Laptop base -->
+                                <rect x="80" y="250" width="240" height="12" rx="6" fill="#1E1E2E" stroke="url(#heroGrad)" stroke-width="2"/>
+                                <!-- Floating elements -->
+                                <circle cx="80" cy="100" r="12" fill="#6366F1" opacity="0.6"/>
+                                <circle cx="320" cy="80" r="8" fill="#8B5CF6" opacity="0.5"/>
+                                <circle cx="340" cy="200" r="10" fill="#22C55E" opacity="0.4"/>
+                                <rect x="50" y="220" width="16" height="16" rx="4" fill="#F59E0B" opacity="0.5" transform="rotate(15 58 228)"/>
+                                <rect x="310" y="280" width="12" height="12" rx="3" fill="#6366F1" opacity="0.5" transform="rotate(-20 316 286)"/>
+                                <!-- Decorative dots -->
+                                <circle cx="60" cy="300" r="4" fill="#6366F1" opacity="0.3"/>
+                                <circle cx="70" cy="310" r="3" fill="#8B5CF6" opacity="0.3"/>
+                                <circle cx="55" cy="315" r="2" fill="#22C55E" opacity="0.3"/>
+                                <circle cx="340" cy="300" r="4" fill="#8B5CF6" opacity="0.3"/>
+                                <circle cx="330" cy="315" r="3" fill="#6366F1" opacity="0.3"/>
+                                <circle cx="345" cy="320" r="2" fill="#22C55E" opacity="0.3"/>
+                            </svg>
+                        </div>
+
+                        <!-- Floating badges -->
+                        <div class="hero__floating-badge hero__floating-badge--1" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <span>React.js</span>
+                        </div>
+                        <div class="hero__floating-badge hero__floating-badge--2" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                            <span>TypeScript</span>
+                        </div>
+                        <div class="hero__floating-badge hero__floating-badge--3" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero__scroll-indicator" aria-hidden="true">
+                <a href="#about" aria-label="Scroll to about section">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section" id="about" aria-labelledby="aboutTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">Get to Know Me</span>
+                    <h2 class="section__title" id="aboutTitle">About Me</h2>
+                </header>
+
+                <div class="about__content">
+                    <div class="about__text">
+                        <p class="about__intro">
+                            I'm a passionate frontend developer with over 3 years of experience creating digital experiences that combine beautiful design with seamless functionality.
+                        </p>
+                        <p>
+                            My journey in web development started with curiosity and has evolved into a deep passion for crafting interfaces that users love. I specialize in React, JavaScript, and modern CSS, with a keen eye for design and accessibility.
+                        </p>
+                        <p>
+                            When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or sharing knowledge through blog posts and mentoring.
+                        </p>
+
+                        <div class="about__quick-facts">
+                            <h3 class="about__facts-title">Quick Facts</h3>
+                            <ul class="about__facts-list">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Based in San Francisco, CA
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    B.S. in Computer Science
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Fluent in English & Spanish
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    Open to remote opportunities
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="about__stats">
+                        <div class="stat-card" tabindex="0">
+                            <div class="stat-card__number" data-target="50">0</div>
+                            <div class="stat-card__label">Projects</div>
+                            <svg class="stat-card__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-card" tabindex="0">
+                            <div class="stat-card__number" data-target="35">0</div>
+                            <div class="stat-card__label">Clients</div>
+                            <svg class="stat-card__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-card" tabindex="0">
+                            <div class="stat-card__number" data-target="12">0</div>
+                            <div class="stat-card__label">Certificates</div>
+                            <svg class="stat-card__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <circle cx="12" cy="8" r="7"></circle>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-card" tabindex="0">
+                            <div class="stat-card__number" data-target="3">0</div>
+                            <div class="stat-card__label">Years Experience</div>
+                            <svg class="stat-card__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills section" id="skills" aria-labelledby="skillsTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">What I Know</span>
+                    <h2 class="section__title" id="skillsTitle">My Skills</h2>
+                </header>
+
+                <div class="skills__categories">
+                    <!-- Frontend Skills -->
+                    <div class="skills__category">
+                        <h3 class="skills__category-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>
+                            Frontend Development
+                        </h3>
+                        <div class="skills__list">
+                            <div class="skill-item" data-skill="HTML5">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">HTML5</span>
+                                    <span class="skill-item__percent">95%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="95"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="CSS3">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">CSS3</span>
+                                    <span class="skill-item__percent">92%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="92"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="JavaScript">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">JavaScript</span>
+                                    <span class="skill-item__percent">90%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="TypeScript">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">TypeScript</span>
+                                    <span class="skill-item__percent">82%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="82"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="React">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">React</span>
+                                    <span class="skill-item__percent">88%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="88"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools Skills -->
+                    <div class="skills__category">
+                        <h3 class="skills__category-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                            Tools & Technologies
+                        </h3>
+                        <div class="skills__list">
+                            <div class="skill-item" data-skill="Git">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Git</span>
+                                    <span class="skill-item__percent">90%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="VS Code">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">VS Code</span>
+                                    <span class="skill-item__percent">95%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="95"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="Figma">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Figma</span>
+                                    <span class="skill-item__percent">78%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="78"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="npm">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">npm</span>
+                                    <span class="skill-item__percent">88%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="88"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="Webpack">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Webpack</span>
+                                    <span class="skill-item__percent">80%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="80"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div class="skills__category">
+                        <h3 class="skills__category-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            Soft Skills
+                        </h3>
+                        <div class="skills__list">
+                            <div class="skill-item" data-skill="Communication">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Communication</span>
+                                    <span class="skill-item__percent">95%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="95"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="Problem Solving">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Problem Solving</span>
+                                    <span class="skill-item__percent">92%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="92"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="Teamwork">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Teamwork</span>
+                                    <span class="skill-item__percent">90%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="Creativity">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Creativity</span>
+                                    <span class="skill-item__percent">88%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="88"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item" data-skill="Time Management">
+                                <div class="skill-item__header">
+                                    <span class="skill-item__name">Time Management</span>
+                                    <span class="skill-item__percent">85%</span>
+                                </div>
+                                <div class="skill-item__bar">
+                                    <div class="skill-item__progress" data-progress="85"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services section" id="services" aria-labelledby="servicesTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">What I Offer</span>
+                    <h2 class="section__title" id="servicesTitle">My Services</h2>
+                </header>
+
+                <div class="services__grid">
+                    <article class="service-card" tabindex="0">
+                        <div class="service-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Frontend Development</h3>
+                        <p class="service-card__description">Building fast, scalable, and maintainable frontend applications using React, Vue, and modern JavaScript frameworks.</p>
+                        <a href="#contact" class="service-card__link" aria-label="Inquire about Frontend Development">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card" tabindex="0">
+                        <div class="service-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Responsive Design</h3>
+                        <p class="service-card__description">Creating seamless experiences across all devices with mobile-first, responsive design strategies and fluid layouts.</p>
+                        <a href="#contact" class="service-card__link" aria-label="Inquire about Responsive Design">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card" tabindex="0">
+                        <div class="service-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                                <path d="M2 2l7.586 7.586"></path>
+                                <circle cx="11" cy="11" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">UI/UX Design</h3>
+                        <p class="service-card__description">Designing intuitive and beautiful user interfaces with a focus on user experience, accessibility, and usability testing.</p>
+                        <a href="#contact" class="service-card__link" aria-label="Inquire about UI/UX Design">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card" tabindex="0">
+                        <div class="service-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Web Optimization</h3>
+                        <p class="service-card__description">Optimizing websites for maximum performance with lazy loading, code splitting, and Core Web Vitals improvements.</p>
+                        <a href="#contact" class="service-card__link" aria-label="Inquire about Web Optimization">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card" tabindex="0">
+                        <div class="service-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"></path>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Animations</h3>
+                        <p class="service-card__description">Bringing interfaces to life with smooth CSS animations, GSAP, Framer Motion, and interactive micro-interactions.</p>
+                        <a href="#contact" class="service-card__link" aria-label="Inquire about Animations">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card" tabindex="0">
+                        <div class="service-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Website Maintenance</h3>
+                        <p class="service-card__description">Providing ongoing support, updates, bug fixes, and performance monitoring to keep your website running smoothly.</p>
+                        <a href="#contact" class="service-card__link" aria-label="Inquire about Website Maintenance">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects section" id="projects" aria-labelledby="projectsTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">My Recent Work</span>
+                    <h2 class="section__title" id="projectsTitle">Projects</h2>
+                </header>
+
+                <div class="projects__controls">
+                    <div class="projects__search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="projectSearch" placeholder="Search projects..." aria-label="Search projects">
+                    </div>
+                    <div class="projects__filters" role="group" aria-label="Filter projects by category">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+                        <button class="filter-btn" data-filter="landing">Landing Page</button>
+                        <button class="filter-btn" data-filter="dashboard">Dashboard</button>
+                        <button class="filter-btn" data-filter="calculator">Calculator</button>
+                        <button class="filter-btn" data-filter="gallery">Gallery</button>
+                        <button class="filter-btn" data-filter="music">Music</button>
+                    </div>
+                </div>
+
+                <div class="projects__grid" id="projectsGrid">
+                    <!-- Project 1 -->
+                    <article class="project-card" data-category="portfolio" data-title="Portfolio Template" data-description="A modern portfolio template with smooth animations and responsive design." data-tags="HTML, CSS, JavaScript, Animations" tabindex="0">
+                        <div class="project-card__image">
+                            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="project-card__illustration">
+                                <defs>
+                                    <linearGradient id="projGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6366F1;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="250" fill="#1a1a2e"/>
+                                <rect x="30" y="30" width="340" height="30" rx="6" fill="#2D2D3F"/>
+                                <circle cx="50" cy="45" r="6" fill="#FF5F56"/>
+                                <circle cx="70" cy="45" r="6" fill="#FFBD2E"/>
+                                <circle cx="90" cy="45" r="6" fill="#27CA40"/>
+                                <rect x="30" y="75" width="160" height="145" rx="8" fill="#2D2D3F"/>
+                                <rect x="210" y="75" width="160" height="68" rx="8" fill="#2D2D3F"/>
+                                <rect x="210" y="152" width="160" height="68" rx="8" fill="#2D2D3F"/>
+                                <circle cx="110" cy="130" r="25" fill="url(#projGrad1)" opacity="0.3"/>
+                                <rect x="90" y="165" width="40" height="6" rx="3" fill="#6366F1"/>
+                                <rect x="85" y="180" width="50" height="4" rx="2" fill="#fff" opacity="0.3"/>
+                                <rect x="225" y="90" width="80" height="6" rx="3" fill="#6366F1" opacity="0.5"/>
+                                <rect x="225" y="105" width="60" height="4" rx="2" fill="#fff" opacity="0.2"/>
+                                <rect x="225" y="167" width="70" height="6" rx="3" fill="#22C55E" opacity="0.5"/>
+                                <rect x="225" y="182" width="50" height="4" rx="2" fill="#fff" opacity="0.2"/>
+                            </svg>
+                            <div class="project-card__overlay">
+                                <button class="project-card__btn" data-action="view" aria-label="View project details">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Portfolio Template</h3>
+                            <p class="project-card__description">A modern portfolio template with smooth animations.</p>
+                            <div class="project-card__tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Animations</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="#" class="project-card__link" aria-label="View Portfolio Template live demo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    Live Demo
+                                </a>
+                                <a href="#" class="project-card__link" aria-label="View Portfolio Template source code">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    Source
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card" data-category="landing" data-title="SaaS Landing Page" data-description="A conversion-optimized landing page for a SaaS product with modern design." data-tags="HTML, CSS, React, Framer Motion" tabindex="0">
+                        <div class="project-card__image">
+                            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="project-card__illustration">
+                                <defs>
+                                    <linearGradient id="projGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#6366F1;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="250" fill="#0f172a"/>
+                                <rect x="60" y="50" width="280" height="50" rx="8" fill="url(#projGrad2)"/>
+                                <rect x="130" y="65" width="140" height="8" rx="4" fill="#fff" opacity="0.9"/>
+                                <rect x="150" y="80" width="100" height="6" rx="3" fill="#fff" opacity="0.6"/>
+                                <rect x="40" y="120" width="150" height="100" rx="8" fill="#1e293b"/>
+                                <rect x="55" y="135" width="100" height="8" rx="4" fill="#6366F1" opacity="0.6"/>
+                                <rect x="55" y="155" width="80" height="6" rx="3" fill="#fff" opacity="0.3"/>
+                                <rect x="55" y="170" width="120" height="6" rx="3" fill="#fff" opacity="0.2"/>
+                                <rect x="210" y="120" width="150" height="100" rx="8" fill="#1e293b"/>
+                                <circle cx="285" cy="165" r="25" fill="#6366F1" opacity="0.2"/>
+                                <rect x="260" y="200" width="50" height="6" rx="3" fill="#22C55E" opacity="0.5"/>
+                            </svg>
+                            <div class="project-card__overlay">
+                                <button class="project-card__btn" data-action="view" aria-label="View project details">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">SaaS Landing Page</h3>
+                            <p class="project-card__description">A conversion-optimized landing page for SaaS.</p>
+                            <div class="project-card__tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">React</span>
+                                <span class="tag">Framer Motion</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="#" class="project-card__link" aria-label="View SaaS Landing Page live demo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    Live Demo
+                                </a>
+                                <a href="#" class="project-card__link" aria-label="View SaaS Landing Page source code">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    Source
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card" data-category="dashboard" data-title="Analytics Dashboard" data-description="A data visualization dashboard with interactive charts and real-time updates." data-tags="React, TypeScript, Chart.js, Tailwind" tabindex="0">
+                        <div class="project-card__image">
+                            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="project-card__illustration">
+                                <rect width="400" height="250" fill="#0f172a"/>
+                                <rect x="20" y="20" width="70" height="210" rx="6" fill="#1e293b"/>
+                                <rect x="35" y="40" width="40" height="5" rx="2" fill="#6366F1" opacity="0.6"/>
+                                <rect x="35" y="60" width="40" height="5" rx="2" fill="#fff" opacity="0.2"/>
+                                <rect x="35" y="80" width="40" height="5" rx="2" fill="#fff" opacity="0.2"/>
+                                <rect x="35" y="100" width="40" height="5" rx="2" fill="#fff" opacity="0.2"/>
+                                <rect x="100" y="20" width="280" height="100" rx="6" fill="#1e293b"/>
+                                <polyline points="110,100 150,70 190,85 230,50 270,65 310,40 350,55 370,35" fill="none" stroke="#6366F1" stroke-width="2" opacity="0.8"/>
+                                <polyline points="110,105 150,85 190,95 230,75 270,80 310,65 350,75 370,60" fill="none" stroke="#22C55E" stroke-width="2" opacity="0.5"/>
+                                <rect x="100" y="130" width="135" height="100" rx="6" fill="#1e293b"/>
+                                <rect x="115" y="145" width="105" height="70" rx="4" fill="#6366F1" opacity="0.15"/>
+                                <rect x="115" y="220" width="25" height="6" rx="3" fill="#6366F1" opacity="0.5"/>
+                                <rect x="145" y="220" width="25" height="6" rx="3" fill="#8B5CF6" opacity="0.5"/>
+                                <rect x="175" y="220" width="25" height="6" rx="3" fill="#22C55E" opacity="0.5"/>
+                                <rect x="245" y="130" width="135" height="100" rx="6" fill="#1e293b"/>
+                                <circle cx="313" cy="175" r="30" fill="none" stroke="#6366F1" stroke-width="4" opacity="0.3"/>
+                                <path d="M313 145 a30 30 0 0 1 0 60" fill="none" stroke="#6366F1" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                            <div class="project-card__overlay">
+                                <button class="project-card__btn" data-action="view" aria-label="View project details">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Analytics Dashboard</h3>
+                            <p class="project-card__description">Data visualization dashboard with interactive charts.</p>
+                            <div class="project-card__tags">
+                                <span class="tag">React</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">Chart.js</span>
+                                <span class="tag">Tailwind</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="#" class="project-card__link" aria-label="View Analytics Dashboard live demo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    Live Demo
+                                </a>
+                                <a href="#" class="project-card__link" aria-label="View Analytics Dashboard source code">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    Source
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card" data-category="calculator" data-title="Scientific Calculator" data-description="A feature-rich scientific calculator with history and unit conversion." data-tags="JavaScript, CSS Grid, LocalStorage" tabindex="0">
+                        <div class="project-card__image">
+                            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="project-card__illustration">
+                                <rect width="400" height="250" fill="#0f172a"/>
+                                <rect x="100" y="20" width="200" height="210" rx="16" fill="#1e293b" stroke="#6366F1" stroke-width="2" opacity="0.8"/>
+                                <rect x="115" y="35" width="170" height="50" rx="8" fill="#0f172a"/>
+                                <text x="270" y="68" font-family="monospace" font-size="24" fill="#6366F1" text-anchor="end">42.5</text>
+                                <rect x="115" y="95" width="40" height="30" rx="6" fill="#6366F1" opacity="0.3"/>
+                                <rect x="160" y="95" width="40" height="30" rx="6" fill="#6366F1" opacity="0.3"/>
+                                <rect x="205" y="95" width="40" height="30" rx="6" fill="#6366F1" opacity="0.3"/>
+                                <rect x="250" y="95" width="35" height="30" rx="6" fill="#22C55E" opacity="0.5"/>
+                                <rect x="115" y="135" width="40" height="30" rx="6" fill="#fff" opacity="0.1"/>
+                                <rect x="160" y="135" width="40" height="30" rx="6" fill="#fff" opacity="0.1"/>
+                                <rect x="205" y="135" width="40" height="30" rx="6" fill="#fff" opacity="0.1"/>
+                                <rect x="250" y="135" width="35" height="30" rx="6" fill="#8B5CF6" opacity="0.4"/>
+                                <rect x="115" y="175" width="40" height="30" rx="6" fill="#fff" opacity="0.1"/>
+                                <rect x="160" y="175" width="40" height="30" rx="6" fill="#fff" opacity="0.1"/>
+                                <rect x="205" y="175" width="40" height="30" rx="6" fill="#fff" opacity="0.1"/>
+                                <rect x="250" y="175" width="35" height="30" rx="6" fill="#6366F1" opacity="0.5"/>
+                            </svg>
+                            <div class="project-card__overlay">
+                                <button class="project-card__btn" data-action="view" aria-label="View project details">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Scientific Calculator</h3>
+                            <p class="project-card__description">Feature-rich calculator with history and conversion.</p>
+                            <div class="project-card__tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">CSS Grid</span>
+                                <span class="tag">LocalStorage</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="#" class="project-card__link" aria-label="View Scientific Calculator live demo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    Live Demo
+                                </a>
+                                <a href="#" class="project-card__link" aria-label="View Scientific Calculator source code">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    Source
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 -->
+                    <article class="project-card" data-category="gallery" data-title="Photo Gallery" data-description="A masonry photo gallery with lightbox, filters, and lazy loading." data-tags="React, Masonry, Lightbox, Lazy Load" tabindex="0">
+                        <div class="project-card__image">
+                            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="project-card__illustration">
+                                <rect width="400" height="250" fill="#0f172a"/>
+                                <rect x="20" y="20" width="115" height="100" rx="8" fill="#6366F1" opacity="0.3"/>
+                                <rect x="20" y="130" width="115" height="100" rx="8" fill="#8B5CF6" opacity="0.3"/>
+                                <rect x="142" y="20" width="115" height="65" rx="8" fill="#22C55E" opacity="0.2"/>
+                                <rect x="142" y="92" width="115" height="138" rx="8" fill="#6366F1" opacity="0.2"/>
+                                <rect x="264" y="20" width="116" height="138" rx="8" fill="#8B5CF6" opacity="0.2"/>
+                                <rect x="264" y="165" width="116" height="65" rx="8" fill="#22C55E" opacity="0.3"/>
+                                <circle cx="77" cy="60" r="20" fill="#6366F1" opacity="0.4"/>
+                                <rect x="55" y="85" width="45" height="5" rx="2" fill="#fff" opacity="0.3"/>
+                                <rect x="45" y="95" width="65" height="4" rx="2" fill="#fff" opacity="0.2"/>
+                                <path d="M35 200 L60 170 L85 190 L110 155 L125 200 Z" fill="#8B5CF6" opacity="0.4"/>
+                            </svg>
+                            <div class="project-card__overlay">
+                                <button class="project-card__btn" data-action="view" aria-label="View project details">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Photo Gallery</h3>
+                            <p class="project-card__description">Masonry gallery with lightbox and lazy loading.</p>
+                            <div class="project-card__tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Masonry</span>
+                                <span class="tag">Lightbox</span>
+                                <span class="tag">Lazy Load</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="#" class="project-card__link" aria-label="View Photo Gallery live demo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    Live Demo
+                                </a>
+                                <a href="#" class="project-card__link" aria-label="View Photo Gallery source code">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    Source
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 6 -->
+                    <article class="project-card" data-category="music" data-title="Music Player" data-description="A sleek music player with playlist, visualizer, and keyboard shortcuts." data-tags="JavaScript, Web Audio API, CSS3" tabindex="0">
+                        <div class="project-card__image">
+                            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="project-card__illustration">
+                                <defs>
+                                    <linearGradient id="projGrad6" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6366F1;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="250" fill="#0f172a"/>
+                                <circle cx="200" cy="110" r="60" fill="#1e293b" stroke="#6366F1" stroke-width="2" opacity="0.8"/>
+                                <circle cx="200" cy="110" r="20" fill="url(#projGrad6)" opacity="0.5"/>
+                                <circle cx="200" cy="110" r="5" fill="#fff"/>
+                                <rect x="60" y="200" width="280" height="8" rx="4" fill="#1e293b"/>
+                                <rect x="60" y="200" width="180" height="8" rx="4" fill="#6366F1" opacity="0.7"/>
+                                <circle cx="240" cy="204" r="8" fill="#fff"/>
+                                <rect x="140" y="185" width="40" height="25" rx="12" fill="#6366F1" opacity="0.5"/>
+                                <rect x="185" y="185" width="30" height="25" rx="12" fill="#22C55E" opacity="0.5"/>
+                                <rect x="220" y="185" width="40" height="25" rx="12" fill="#6366F1" opacity="0.5"/>
+                                <rect x="80" y="40" width="4" height="30" rx="2" fill="#6366F1" opacity="0.4"/>
+                                <rect x="90" y="50" width="4" height="20" rx="2" fill="#8B5CF6" opacity="0.3"/>
+                                <rect x="100" y="35" width="4" height="35" rx="2" fill="#6366F1" opacity="0.5"/>
+                                <rect x="300" y="45" width="4" height="25" rx="2" fill="#6366F1" opacity="0.4"/>
+                                <rect x="310" y="55" width="4" height="15" rx="2" fill="#8B5CF6" opacity="0.3"/>
+                                <rect x="320" y="40" width="4" height="30" rx="2" fill="#6366F1" opacity="0.5"/>
+                            </svg>
+                            <div class="project-card__overlay">
+                                <button class="project-card__btn" data-action="view" aria-label="View project details">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Music Player</h3>
+                            <p class="project-card__description">Sleek player with playlist and visualizer.</p>
+                            <div class="project-card__tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Web Audio API</span>
+                                <span class="tag">CSS3</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="#" class="project-card__link" aria-label="View Music Player live demo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    Live Demo
+                                </a>
+                                <a href="#" class="project-card__link" aria-label="View Music Player source code">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    Source
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section class="resume section" id="resume" aria-labelledby="resumeTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">My Journey</span>
+                    <h2 class="section__title" id="resumeTitle">Resume</h2>
+                </header>
+
+                <div class="resume__grid">
+                    <!-- Education -->
+                    <div class="resume__column">
+                        <h3 class="resume__column-title">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
+                            Education
+                        </h3>
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2019 - 2023</span>
+                                    <h4 class="timeline__title">B.S. in Computer Science</h4>
+                                    <p class="timeline__subtitle">Stanford University</p>
+                                    <p class="timeline__description">Graduated with honors. Focus on web technologies and human-computer interaction.</p>
+                                </div>
+                            </div>
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2022</span>
+                                    <h4 class="timeline__title">Full Stack Web Development</h4>
+                                    <p class="timeline__subtitle">freeCodeCamp</p>
+                                    <p class="timeline__description">Completed comprehensive certification in responsive web design and JavaScript algorithms.</p>
+                                </div>
+                            </div>
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2021</span>
+                                    <h4 class="timeline__title">UI/UX Design Specialization</h4>
+                                    <p class="timeline__subtitle">Coursera - CalArts</p>
+                                    <p class="timeline__description">Completed 5-course specialization covering design thinking, prototyping, and user research.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="resume__column">
+                        <h3 class="resume__column-title">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            Experience
+                        </h3>
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2023 - Present</span>
+                                    <h4 class="timeline__title">Senior Frontend Developer</h4>
+                                    <p class="timeline__subtitle">TechCorp Inc.</p>
+                                    <p class="timeline__description">Leading the frontend team in building scalable React applications. Implementing design systems and improving performance.</p>
+                                </div>
+                            </div>
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2022 - 2023</span>
+                                    <h4 class="timeline__title">Frontend Developer</h4>
+                                    <p class="timeline__subtitle">StartupXYZ</p>
+                                    <p class="timeline__description">Built and maintained multiple client projects. Introduced automated testing and CI/CD pipelines.</p>
+                                </div>
+                            </div>
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2021 - 2022</span>
+                                    <h4 class="timeline__title">Web Development Intern</h4>
+                                    <p class="timeline__subtitle">Digital Agency Co.</p>
+                                    <p class="timeline__description">Assisted in developing responsive websites and learned modern development practices.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="resume__column">
+                        <h3 class="resume__column-title">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="8" r="7"></circle>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                            </svg>
+                            Certifications
+                        </h3>
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2024</span>
+                                    <h4 class="timeline__title">AWS Certified Cloud Practitioner</h4>
+                                    <p class="timeline__subtitle">Amazon Web Services</p>
+                                    <p class="timeline__description">Foundational understanding of AWS Cloud services and cloud computing concepts.</p>
+                                </div>
+                            </div>
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2023</span>
+                                    <h4 class="timeline__title">Meta Frontend Developer Professional</h4>
+                                    <p class="timeline__subtitle">Meta (Coursera)</p>
+                                    <p class="timeline__description">Advanced React, testing, and design systems from Meta's engineering team.</p>
+                                </div>
+                            </div>
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <span class="timeline__date">2023</span>
+                                    <h4 class="timeline__title">Google UX Design Professional</h4>
+                                    <p class="timeline__subtitle">Google (Coursera)</p>
+                                    <p class="timeline__description">User research, wireframing, prototyping, and usability testing methodologies.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials section" id="testimonials" aria-labelledby="testimonialsTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">Client Feedback</span>
+                    <h2 class="section__title" id="testimonialsTitle">Testimonials</h2>
+                </header>
+
+                <div class="testimonials__grid">
+                    <article class="testimonial-card" tabindex="0">
+                        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <blockquote class="testimonial-card__quote">
+                            "Alex delivered an exceptional website that exceeded our expectations. The attention to detail and clean code made it easy for our team to maintain. Highly recommended!"
+                        </blockquote>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">
+                                <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle cx="24" cy="24" r="24" fill="#6366F1" opacity="0.2"/>
+                                    <circle cx="24" cy="18" r="8" fill="#6366F1" opacity="0.4"/>
+                                    <path d="M12 40c0-8 5.4-12 12-12s12 4 12 12" fill="#6366F1" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="testimonial-card__info">
+                                <h4 class="testimonial-card__name">Sarah Johnson</h4>
+                                <p class="testimonial-card__role">CEO, TechStart Inc.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-card" tabindex="0">
+                        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <blockquote class="testimonial-card__quote">
+                            "Working with Alex was a fantastic experience. The dashboard he built for us is intuitive, fast, and our users love it. He's great at communicating throughout the process."
+                        </blockquote>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">
+                                <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle cx="24" cy="24" r="24" fill="#22C55E" opacity="0.2"/>
+                                    <circle cx="24" cy="18" r="8" fill="#22C55E" opacity="0.4"/>
+                                    <path d="M12 40c0-8 5.4-12 12-12s12 4 12 12" fill="#22C55E" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="testimonial-card__info">
+                                <h4 class="testimonial-card__name">Michael Chen</h4>
+                                <p class="testimonial-card__role">Product Manager, DataFlow</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-card" tabindex="0">
+                        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <blockquote class="testimonial-card__quote">
+                            "Alex transformed our outdated website into a modern, responsive masterpiece. The loading speed improved by 40% and our bounce rate dropped significantly."
+                        </blockquote>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">
+                                <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle cx="24" cy="24" r="24" fill="#8B5CF6" opacity="0.2"/>
+                                    <circle cx="24" cy="18" r="8" fill="#8B5CF6" opacity="0.4"/>
+                                    <path d="M12 40c0-8 5.4-12 12-12s12 4 12 12" fill="#8B5CF6" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="testimonial-card__info">
+                                <h4 class="testimonial-card__name">Emily Park</h4>
+                                <p class="testimonial-card__role">Marketing Director, BrandCo</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-card" tabindex="0">
+                        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <blockquote class="testimonial-card__quote">
+                            "Professional, creative, and detail-oriented. Alex delivered our e-commerce frontend ahead of schedule. The animations and micro-interactions really set our site apart."
+                        </blockquote>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">
+                                <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle cx="24" cy="24" r="24" fill="#F59E0B" opacity="0.2"/>
+                                    <circle cx="24" cy="18" r="8" fill="#F59E0B" opacity="0.4"/>
+                                    <path d="M12 40c0-8 5.4-12 12-12s12 4 12 12" fill="#F59E0B" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="testimonial-card__info">
+                                <h4 class="testimonial-card__name">David Wilson</h4>
+                                <p class="testimonial-card__role">Founder, ShopEase</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="achievements section" id="achievements" aria-labelledby="achievementsTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">Milestones</span>
+                    <h2 class="section__title" id="achievementsTitle">Achievements</h2>
+                </header>
+
+                <div class="achievements__grid">
+                    <article class="achievement-card" tabindex="0">
+                        <div class="achievement-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="8" r="7"></circle>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                            </svg>
+                        </div>
+                        <div class="achievement-card__number" data-target="12">0</div>
+                        <div class="achievement-card__label">Certificates</div>
+                    </article>
+
+                    <article class="achievement-card" tabindex="0">
+                        <div class="achievement-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="achievement-card__number" data-target="5">0</div>
+                        <div class="achievement-card__label">Awards</div>
+                    </article>
+
+                    <article class="achievement-card" tabindex="0">
+                        <div class="achievement-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                <line x1="4" y1="22" x2="4" y2="15"></line>
+                            </svg>
+                        </div>
+                        <div class="achievement-card__number" data-target="8">0</div>
+                        <div class="achievement-card__label">Hackathons</div>
+                    </article>
+
+                    <article class="achievement-card" tabindex="0">
+                        <div class="achievement-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                        </div>
+                        <div class="achievement-card__number" data-target="250">0</div>
+                        <div class="achievement-card__label">GitHub Contributions</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact section" id="contact" aria-labelledby="contactTitle">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__subtitle">Get in Touch</span>
+                    <h2 class="section__title" id="contactTitle">Contact Me</h2>
+                </header>
+
+                <div class="contact__content">
+                    <div class="contact__info">
+                        <div class="contact__info-cards">
+                            <div class="contact-card">
+                                <div class="contact-card__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                                <h3 class="contact-card__title">Email</h3>
+                                <a href="mailto:alex@example.com" class="contact-card__value">alex@example.com</a>
+                            </div>
+
+                            <div class="contact-card">
+                                <div class="contact-card__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="contact-card__title">Phone</h3>
+                                <a href="tel:+1234567890" class="contact-card__value">+1 (234) 567-890</a>
+                            </div>
+
+                            <div class="contact-card">
+                                <div class="contact-card__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <h3 class="contact-card__title">Location</h3>
+                                <span class="contact-card__value">San Francisco, CA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact__form-wrapper">
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" id="subject" name="subject" class="form-input" placeholder="How can I help you?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" name="message" class="form-input form-textarea" placeholder="Your message..." rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <a href="#home" class="footer__logo" aria-label="Alex Morgan - Home">AM</a>
+                    <p class="footer__tagline">Creating beautiful web experiences with clean code and thoughtful design.</p>
+                </div>
+
+                <nav class="footer__nav" aria-label="Footer navigation">
+                    <h4 class="footer__nav-title">Quick Links</h4>
+                    <ul class="footer__links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer__social">
+                    <h4 class="footer__nav-title">Connect</h4>
+                    <div class="footer__social-links">
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="footer__social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer__social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="footer__social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="mailto:alex@example.com" aria-label="Email" class="footer__social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2026 Alex Morgan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"></path>
+        </svg>
+    </button>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal__overlay" aria-hidden="true"></div>
+        <div class="modal__content">
+            <button class="modal__close" aria-label="Close modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal__image" id="modalImage"></div>
+            <div class="modal__body">
+                <h3 class="modal__title" id="modalTitle"></h3>
+                <p class="modal__description" id="modalDescription"></p>
+                <div class="modal__tags" id="modalTags"></div>
+                <div class="modal__actions">
+                    <a href="#" class="btn btn--primary" id="modalLiveDemo">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live Demo
+                    </a>
+                    <a href="#" class="btn btn--outline" id="modalSource">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        Source Code
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
